@@ -11,7 +11,7 @@ PARAMS = {
 def load_ssm_params():
     """Fetch secrets from SSM and put them in env vars."""
     import boto3
-    
+
     client = boto3.client("ssm", region_name="us-east-2")
 
     response = client.get_parameters(
