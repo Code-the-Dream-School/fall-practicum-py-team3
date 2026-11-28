@@ -2,26 +2,19 @@ import os
 
 # SSM parameter name -> the env var name the pipeline expects
 PARAMS = {
-    "/cityairtracker/dev/openweather-api-key": "OPENWEATHER_API_KEY",
-    "/cityairtracker/dev/supabase-url": "SUPABASE_URL",
-    "/cityairtracker/dev/supabase-key": "SUPABASE_KEY",
+    "/city-air-tracker/dev/openweather-api-key": "OPENWEATHER_API_KEY",
+    "/city-air-tracker/dev/supabase-url": "SUPABASE_URL",
+    "/city-air-tracker/dev/supabase-key": "SUPABASE_KEY",
 }
 
 
 def load_ssm_params():
     """Fetch secrets from SSM and put them in env vars."""
-    import boto3
+    import boto3  # only available on Lambda, so import here
 
     client = boto3.client("ssm", region_name="us-east-2")
 
-    response = client.get_parameters(
-        Names=list(PARAMS.keys()),
-        WithDecryption=True,
-    )
-
-    # stop early if any parameter is missing
-    if response["InvalidParameters"]:
-        raise RuntimeError(f"Missing SSM params: {response['InvalidParameters']}")
-
-    for param in response["Parameters"]:
-        os.environ[PARAMS[param["Name"]]] = param["Value"]
+    # fetch each parameter one at a time (role allows GetParameter)
+    for name, env_var in PARAMS.items():
+        response = client.get_parameter(Name=name, WithDecryption=True)
+        os.environ[env_var] = response["Parameter"]["Value"]
