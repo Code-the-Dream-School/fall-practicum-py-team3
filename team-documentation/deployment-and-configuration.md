@@ -1,9 +1,5 @@
 # Deployment and configuration
 
-How the pipeline is deployed to AWS Lambda, and what a teammate needs to reproduce or change it.
-
-# Deployment and configuration
-
 How the ETL pipeline is deployed to AWS Lambda, and what a teammate needs to reproduce or change it.
 
 ## AWS resources
