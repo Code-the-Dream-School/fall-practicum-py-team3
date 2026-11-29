@@ -2,9 +2,9 @@
 
 ## What the alarm watches
 
-The `lambda_handler-errors` alarm monitors the AWS Lambda `Errors` metric
+The `city-air-tracker-etl-errors` alarm monitors the AWS Lambda `Errors` metric
 in `us-east-2` (Ohio). It counts failed invocations for the function named
-`lambda_handler`.
+`city-air-tracker-etl`.
 
 ## Threshold
 
