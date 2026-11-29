@@ -1,6 +1,6 @@
 import boto3
 
-from pipeline.aws.lambda_handler import lambda_handler
+FUNCTION_NAME = "city-air-tracker-etl"
 
 
 def cloud_alarm(function_name, region):
@@ -18,5 +18,5 @@ def cloud_alarm(function_name, region):
     )
 
 
-cloud_alarm(lambda_handler.__name__, "us-east-2")
-print(f"CloudWatch accepted the alarm: {lambda_handler.__name__}-errors")
+cloud_alarm(FUNCTION_NAME, "us-east-2")
+print(f"CloudWatch accepted the alarm: {FUNCTION_NAME}-errors")
