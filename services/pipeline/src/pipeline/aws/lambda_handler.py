@@ -1,3 +1,10 @@
+import os
+
+from pipeline.aws.ssm import load_ssm_params
+
+if os.environ.get("USE_SSM") == "true":
+    load_ssm_params()
+
 from pipeline.load.load import load_raw_backfill
 from pipeline.load.load_gold import load_gold
 from pipeline.load.load_insight import load_insight
