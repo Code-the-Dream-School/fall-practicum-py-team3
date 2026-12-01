@@ -5,11 +5,11 @@ from pipeline.aws.ssm import load_ssm_params
 if os.environ.get("USE_SSM") == "true":
     load_ssm_params()
 
-from pipeline.run_tracking import get_last_successful_run 
 from pipeline.load.load import load_raw_backfill, load_raw_incremental
 from pipeline.load.load_gold import load_gold
 from pipeline.load.load_insight import load_insight
 from pipeline.log import get_logger
+from pipeline.run_tracking import get_last_successful_run
 
 logger = get_logger(__name__)
 
