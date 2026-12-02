@@ -64,7 +64,7 @@ Region, IAM roles, and secret names are settled in Sprint 4.
 
 ## Run types
 
-- **Backfill Run**: loads a historical date range (full history since Nov 2020).
+- **Backfill Run**: loads a historical date range (history since Oct 2025).
 - **Incremental Run**: adds only dates not yet loaded (normally yesterday).
 
 ## Data contracts
