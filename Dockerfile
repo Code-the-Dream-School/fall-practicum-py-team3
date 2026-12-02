@@ -8,10 +8,6 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR ${LAMBDA_TASK_ROOT}
 
-# Install the libraries
-COPY requirements.txt .
-RUN pip install -r requirements.txt
-
 # Copy the pipeline code (includes the aws/lambda_handler.py)
 COPY pyproject.toml . 
 COPY services/pipeline/src/ services/pipeline/src/

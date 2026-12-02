@@ -1,23 +1,5 @@
-boto3>=1.35
-pandas>=2.2
-pyarrow>=16.0
-requests>=2.32
-pydantic>=2.7
-pydantic-settings>=2.3
-PyYAML>=6.0
-python-dotenv>=1.0
-prefect>=3.0
-azure-storage-blob>=12.26
-duckdb>=1.0
-openai>=1.0
-supabase>=2.0
-sqlalchemy>=2.0
-alembic>=1.13
-psycopg[binary]>=3.2
-streamlit>=1.36
-plotly>=5.22
-pre-commit>=4.7
-pytest>=8.2
-openai>=3.49.0
-supabase>=2.33.0
-ruff>=0.17.5
+# This file is required for Streamlit only.
+# Streamlit picks up requirements.txt before pyproject.toml.
+# This project's actual requirements are in pyproject.toml, but Streamlit needs to install the project itself.
+# So we only specify the project here with a "dot"
+.
