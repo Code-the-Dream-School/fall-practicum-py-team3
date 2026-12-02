@@ -11,19 +11,9 @@ Known limitation: OpenWeather estimates air pollution with models and satellite 
 
 Possible stretch goal: if time allows later, OpenWeather has a geocoding API that converts a city name into latitude and longitude coordinates. This would allow the dashboard to use a search-style build.
 
-## Product Question
+## What is Our Product?
 
-**Main question:** How does air quality compare across U.S. Census Divisions, and how does it change over time?
-
-**Prioritized ideas** (we decide these now and do not add new ones in later weeks):
-
-1. Which cities and Divisions have the best and worst air, and what health tip applies at that level according to EPA guidelines?
-2. How does air quality change over time within a city (day by day, over the full history)?
-
-## Product Question(s)
-
-
-How do air quality levels and dominant pollutants compare across 33 US cities, using daily OpenWeather readings from November 2020 to today, and what health guidance applies to the AQI levels each city reached based on EPA guidelines?
+An end-to-end air quality data platform with supporting dashboard and cloud-based pipeline.  It extracts air quality data from 33 cities, processes over 200,000 raw records, transform the data into gold-level records, and aggregates hourly data into daily insights.  It also uses an LLM to enrich the insights with easy-to-understand summaries.
 
 ## Scope
 
