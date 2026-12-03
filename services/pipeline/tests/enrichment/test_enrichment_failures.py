@@ -31,6 +31,9 @@ class InMemoryQuery:
     def select(self, *_):
         return self
 
+    def lt(self, column, value):
+        return self
+
     def is_(self, *_):
         return self
 
