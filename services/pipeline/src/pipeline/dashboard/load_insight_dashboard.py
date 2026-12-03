@@ -1,9 +1,11 @@
 import pandas as pd
+
 from pipeline.db import get_supabase_client
+
 
 def insight_to_dashboard():
     supabase = get_supabase_client()
-    response = supabase.table("daily_insight").select("*").order("date",desc=False).execute()
+    response = supabase.table("daily_insight").select("*").order("date", desc=False).execute()
     data = response.data
     df = pd.DataFrame(data)
 
