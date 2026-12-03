@@ -1,7 +1,5 @@
 import pandas as pd
-
 from pipeline.db import get_supabase_client
-
 
 def raw_gold():
     supabase = get_supabase_client()

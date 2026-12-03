@@ -1,8 +1,8 @@
 import streamlit as st
-from air_quality import air_quality_tab as air
-from charts import measure_pollutants as mp
-from charts import raw_gold_comparison as comp
-from daily import daily_summary as daily
+from pipeline.dashboard.air_quality import air_quality_tab as air
+from pipeline.dashboard.charts import measure_pollutants as mp
+from pipeline.dashboard.charts import raw_gold_comparison as comp
+from pipeline.dashboard.daily import daily_summary as daily
 
 
 def show_daily():

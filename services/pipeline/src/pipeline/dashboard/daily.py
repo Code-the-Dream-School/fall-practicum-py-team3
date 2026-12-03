@@ -1,5 +1,5 @@
 import streamlit as st
-from load_insight_dashboard import insight_to_dashboard as insight
+from pipeline.dashboard.load_insight_dashboard import insight_to_dashboard as insight
 
 
 def align_content(day, date, aqi, category):

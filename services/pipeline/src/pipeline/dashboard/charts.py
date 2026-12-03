@@ -1,8 +1,8 @@
 import pandas as pd
 import plotly.express as px
 import streamlit as st
-from load_insight_dashboard import insight_to_dashboard as insight
-from raw_n_gold import raw_gold as comparison
+from pipeline.dashboard.load_insight_dashboard import insight_to_dashboard as insight
+from pipeline.dashboard.raw_n_gold import raw_gold as comparison
 
 daily_df, city, date_df, insight_cat, category = insight()
 comp, gold_category = comparison()
