@@ -5,19 +5,15 @@ from pipeline.dashboard.charts import measure_pollutants as mp
 from pipeline.dashboard.charts import raw_gold_comparison as comp
 from pipeline.dashboard.daily import daily_summary as daily
 
-
 def show_daily():
     daily()
-
 
 def show_air_quality():
     air()
 
-
 def show_chart():
     comp()
     mp()
-
 
 def center_nav():
     container = st.container(border=True)
