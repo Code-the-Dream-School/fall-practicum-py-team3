@@ -1,4 +1,5 @@
 from datetime import datetime, timedelta
+
 from pipeline.db import get_supabase_client
 from pipeline.extract.extract import CITIES
 from pipeline.log import get_logger
@@ -6,6 +7,7 @@ from pipeline.run_tracking import fail_run, finish_run, start_run
 from pipeline.transform.transform import REQUIRED, transform
 
 logger = get_logger(__name__)
+
 
 def _latest_gold_time(supabase, city):
     """Return the newest timestamp already in gold for this city, or None if empty."""
@@ -19,6 +21,7 @@ def _latest_gold_time(supabase, city):
         .data
     )
     return datetime.fromisoformat(rows[0]["timestamp"]) if rows else None
+
 
 def load_gold():
     run_id = start_run()
@@ -111,7 +114,7 @@ def load_gold():
             unique_records[key] = record
 
         gold_records = list(unique_records.values())
-               
+
         # only save rows newer than what's already in gold; older rows were
         # fetched only as history for the 24h rolling average
         gold_records = [
