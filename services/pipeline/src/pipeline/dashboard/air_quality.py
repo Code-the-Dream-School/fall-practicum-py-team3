@@ -2,7 +2,6 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-
 def air_quality_tab():
     with st.container(border=True):
         details = pd.read_csv(Path(__file__).with_name("pollutants.csv")).set_index("name", drop=False)

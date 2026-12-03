@@ -7,13 +7,11 @@ from pipeline.dashboard.raw_n_gold import raw_gold as comparison
 daily_df, city, date_df, insight_cat, category = insight()
 comp, gold_category = comparison()
 
-
 def raw_gold_comparison():
     st.subheader("Raw vs Gold")
     st.markdown("Average pollutant levels by source")
     bar_chart_raw = px.bar(comp, x="Pollutants", y=["Raw", "Gold"], barmode="group")
     st.plotly_chart(bar_chart_raw)
-
 
 def measure_pollutants():
     st.subheader("Gold and Insight: Combined Categories")
