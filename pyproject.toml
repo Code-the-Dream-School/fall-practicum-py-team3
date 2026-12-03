@@ -16,12 +16,36 @@ build-backend = "setuptools.build_meta"
 name = "city-air-tracker"          # the name used on PyPI / by pip
 version = "0.1.0"                  # bump this when you release a new version
 requires-python = ">=3.12"         # minimum Python version (we use 3.12+ features)
-# Dependencies are pulled from requirements.txt so there's one source of truth.
-dynamic = ["dependencies"]
+dependencies = [
+    "boto3>=1.35",
+    "pandas>=2.2",
+    "pyarrow>=16.0",
+    "requests>=2.32",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "PyYAML>=6.0",
+    "python-dotenv>=1.0",
+    "prefect>=3.0",
+    "azure-storage-blob>=12.26",
+    "duckdb>=1.0",
+    "openai>=3.49.0",
+    "supabase>=2.33.0",
+    "sqlalchemy>=2.0",
+    "alembic>=1.13",
+    "psycopg[binary]>=3.2",
+    "streamlit>=1.36",
+    "plotly>=5.22",
+]
 
-# Read the dependency list from requirements.txt instead of duplicating it here.
-[tool.setuptools.dynamic]
-dependencies = { file = ["requirements.txt"] }
+# --------------------------------------------------------------------------- #
+# Development tools (NOT installed at runtime; `pip install -e ".[dev]"`)
+# --------------------------------------------------------------------------- #
+[project.optional-dependencies]
+dev = [
+    "pre-commit>=4.7",
+    "pytest>=8.2",
+    "ruff>=0.17.5",
+]
 
 # --------------------------------------------------------------------------- #
 # Package discovery: where is the Python code?

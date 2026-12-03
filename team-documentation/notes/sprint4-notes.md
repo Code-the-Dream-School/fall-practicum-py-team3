@@ -95,7 +95,7 @@ Lambda needs your code and the libraries it uses (pandas, requests, and so on). 
 
 The flow:
 
-`Your Python code + requirements.txt -> Dockerfile -> Docker image -> ECR -> Lambda runs it`
+`Your Python code + pyproject.toml -> Dockerfile -> Docker image -> ECR -> Lambda runs it`
 
 **Important:** Lambda does not see a code change until someone builds a new image and updates the Lambda to use it. When a change "isn't showing up," this is usually the reason. Ask your instructor for your team's process.
 

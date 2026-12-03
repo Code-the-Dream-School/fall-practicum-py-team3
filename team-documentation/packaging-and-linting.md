@@ -4,12 +4,14 @@
 - Problem: our code lives deep in `services/pipeline/src/`, so imports like `import pipeline` only worked if you manually tweaked `sys.path` or `PYTHONPATH`. That's confusing and breaks easily.
 - Fix: make it an **editable package** with `pip install -e .`. Now `import pipeline` works from anywhere - tests, scripts, the dashboard — with no path hacks.
 - "Editable" means Python reads your code straight from `src/`, so when you edit a file you don't need to reinstall.
-- Set up with `python setup_env.py` (or `pip install -e .` directly from the project root.).
+- Set up with `python setup_env.py` (or `pip install -e ".[dev]"` directly from the project root.).
 
 ## Where the code lives
 - All Python code is under `services/pipeline/src/`.
 - Data files (`cities.yaml`, `pollutants.csv`) ship with the package so they're available after install.
-- Dependencies stay in `requirements.txt`; `pyproject.toml` reads them from there.
+- Runtime dependencies live in `pyproject.toml` under `[project] dependencies`.
+- Development tools (`pre-commit`, `pytest`, `ruff`) are an optional extra, `[project.optional-dependencies] dev`, installed with `pip install -e ".[dev]"`.
+- The root `requirements.txt` exists **only** for Streamlit Cloud; it just contains `.` (installs the project, which reads `pyproject.toml`). Project requirements are not listed there.
 
 ## Linting
 - We use **Ruff** for linting, formatting, and sorting imports.

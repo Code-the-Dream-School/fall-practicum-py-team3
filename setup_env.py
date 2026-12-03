@@ -16,7 +16,7 @@ VENV_DIR = ROOT / ".venv"
 IS_WINDOWS = os.name == "nt"
 VENV_PYTHON = VENV_DIR / ("Scripts/python.exe" if IS_WINDOWS else "bin/python")
 
-MIN_PYTHON = (3, 8)
+MIN_PYTHON = (3, 12)
 
 
 def run(*args):
@@ -42,13 +42,8 @@ def install_dependencies():
     print("Upgrading pip...")
     run(*pip, "install", "--upgrade", "pip")
 
-    requirements = ROOT / "requirements.txt"
-    if requirements.exists():
-        print("Installing requirements...")
-        run(*pip, "install", "-r", str(requirements))
-
-    print("Installing package in editable mode...")
-    run(*pip, "install", "-e", str(ROOT))
+    print("Installing package in editable mode (with dev tools)...")
+    run(*pip, "install", "-e", f"{ROOT}[dev]")
 
     print("Installing pre-commit hooks...")
     run(str(VENV_PYTHON), "-m", "pre_commit", "install", "--hook-type", "pre-push")
