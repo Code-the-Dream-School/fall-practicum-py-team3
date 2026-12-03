@@ -3,11 +3,11 @@ The pipeline supports two run modes for extracting and loading hourly air qualit
 
 ## Backfill
 - The large, historical 1 year extraction (10-25-25 - 10-25-26)
-- Run the **<u>main()</u>** at the bottom of **<u>load.py</u>** script.
+- Run the **<u>load_raw_backfill()</u>** at the bottom of **<u>load.py</u>** script.
 
 ## Incremental
 - The new hourly data to be extracted.
-- Run **<u>main_incremental()</u>** at the bottom of **<u>load.py</u>** script to retrieve and load new records after the most recent successful run.
+- Run **<u>load_raw_incremental()</u>** at the bottom of **<u>load.py</u>** script to retrieve and load new records after the most recent successful run.
 
 ## Determining What Data is New
 The **<u>get_last_successful_run()</u>** (in extract.py) retrieves the most recent successful backfill or incremental run with a recorded ending timestamp.

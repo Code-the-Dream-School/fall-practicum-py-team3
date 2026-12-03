@@ -86,7 +86,7 @@ def load_insight():
         for start in range(0, len(daily_records), batch_size):
             batch = daily_records[start : start + batch_size]
 
-            supabase.table("daily_insight").upsert(batch, on_conflict="city,timestamp").execute()
+            supabase.table("daily_insight").upsert(batch, on_conflict="city,date").execute()
 
             rows_loaded += len(batch)
 
