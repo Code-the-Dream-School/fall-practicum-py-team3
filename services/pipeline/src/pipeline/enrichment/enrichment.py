@@ -23,8 +23,9 @@ class LLMConfigError(RuntimeError):
 
 def fallback_template(record):
     category = aqi_category(round(record["aqi_24h_avg"]))
+    date = record.get("date") or str(record["timestamp"])[:10]
     return (
-        f"{record['city']}'s air quality on {record['date']} was {category}, "
+        f"{record['city']}'s air quality on {date} was {category}, "
         f"with a 24-hour average AQI of {record['aqi_24h_avg']}."
     )
 
@@ -139,7 +140,7 @@ def call_llm(record, client=None):
 
     facts = {
         "city": record["city"],
-        "date": str(record["date"])[:10],
+        "date": str(record.get("date") or record["timestamp"])[:10],
         "aqi_24h_avg": record["aqi_24h_avg"],
         "category": aqi_category(round(record["aqi_24h_avg"])),
     }
