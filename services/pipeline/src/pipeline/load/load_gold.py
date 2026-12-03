@@ -8,7 +8,7 @@ logger = get_logger(__name__)
 
 
 def load_gold():
-    run_id = start_run()
+    run_id = start_run(run_mode="gold")
     rows_extracted = 0
     rows_transformed = 0
     rows_loaded = 0
