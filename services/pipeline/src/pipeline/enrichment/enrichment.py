@@ -232,6 +232,7 @@ def get_unenriched_records(client, limit=None):
             client.table("daily_insight")
             .select("*")
             .is_("enriched_at", "null")
+            .lt("date", datetime.now(timezone.utc).date().isoformat())
             .order("city")
             .order("date")
             .range(offset, offset + PAGE_SIZE - 1)
