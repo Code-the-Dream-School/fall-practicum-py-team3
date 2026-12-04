@@ -5,7 +5,7 @@ import streamlit as st
 from pipeline.dashboard.load_insight_dashboard import insight_to_dashboard as insight
 from pipeline.dashboard.raw_n_gold import raw_gold as comparison
 
-daily_df, city, date_df, insight_cat, category = insight()
+daily_df, city, date_df, insight_cat, category, _ = insight()
 comp, gold_category = comparison()
 
 

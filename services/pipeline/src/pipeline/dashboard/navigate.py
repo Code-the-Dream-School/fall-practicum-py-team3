@@ -18,7 +18,7 @@ def center_nav():
     container = st.container(border=True)
 
     with container:
-        _, center, right = st.columns([1, 2, 1])
+        _, center, _ = st.columns([1, 2, 1])
 
         # options menu
         with center:
