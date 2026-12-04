@@ -16,7 +16,7 @@ def raw_gold_comparison():
     st.plotly_chart(bar_chart_raw)
 
 
-def measure_pollutants():
+def gold_insight_comparison():
     st.subheader("Gold and Insight: Combined Categories")
 
     categories = pd.concat([gold_category, insight_cat], ignore_index=True)
