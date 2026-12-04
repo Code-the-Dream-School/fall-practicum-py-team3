@@ -39,13 +39,13 @@ Transformed records with derived `category`, `score`, `aqi_24h_avg`. PK `(city, 
 | aqi_24h_avg | NUMERIC (NOT NULL) | rolling 24h avg |
 
 ### daily_insight
-LLM-enriched daily insight text. PK `(city, timestamp)`.
+LLM-enriched daily insight text. PK `(city, date)`.
 
 | Column | Type | Notes |
 |---|---|---|
 | city | TEXT (PK) | |
-| timestamp | TIMESTAMPTZ (PK) | |
-| date | DATE (NOT NULL) | |
+| timestamp | TIMESTAMPTZ | |
+| date | DATE (NOT NULL) (PK) | |
 | category | TEXT | |
 | aqi_24h_avg | NUMERIC | |
 | insight_text | TEXT | generated insight |
@@ -56,5 +56,5 @@ LLM-enriched daily insight text. PK `(city, timestamp)`.
 | enrichment_error | TEXT | |
 
 ## Relationships
-- `gold_air_quality` and `daily_insight` share PK `(city, timestamp)` with `raw_air_quality`.
+- `gold_air_quality` share PK `(city, timestamp)` with `raw_air_quality`.
 - `pipeline_runs` is standalone (no FK to data tables).

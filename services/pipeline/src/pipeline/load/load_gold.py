@@ -1,3 +1,5 @@
+from datetime import datetime, timedelta
+
 from pipeline.db import get_supabase_client
 from pipeline.extract.extract import CITIES
 from pipeline.log import get_logger
@@ -7,8 +9,22 @@ from pipeline.transform.transform import REQUIRED, transform
 logger = get_logger(__name__)
 
 
+def _latest_gold_time(supabase, city):
+    """Return the newest timestamp already in gold for this city, or None if empty."""
+    rows = (
+        supabase.table("gold_air_quality")
+        .select("timestamp")
+        .eq("city", city)
+        .order("timestamp", desc=True)
+        .limit(1)
+        .execute()
+        .data
+    )
+    return datetime.fromisoformat(rows[0]["timestamp"]) if rows else None
+
+
 def load_gold():
-    run_id = start_run()
+    run_id = start_run(run_mode="gold")
     rows_extracted = 0
     rows_transformed = 0
     rows_loaded = 0
@@ -18,11 +34,18 @@ def load_gold():
         # Pull one city at a time, walking forward by timestamp.
         # No OFFSET, so Postgres never skips rows and every page is an index lookup.
         raw_records = []
+        latest_by_city = {}
         page_size = 1000
 
         for city in CITIES:
             before = len(raw_records)
             cursor = None
+
+            # gold needs 24h of history for the rolling AQI average,
+            # start reading 24h before the newest gold row (or from the beginning)
+            latest = _latest_gold_time(supabase, city)
+            latest_by_city[city] = latest
+            cursor = (latest - timedelta(hours=24)).isoformat() if latest else None
 
             while True:
                 query = (
@@ -91,6 +114,14 @@ def load_gold():
             unique_records[key] = record
 
         gold_records = list(unique_records.values())
+
+        # only save rows newer than what's already in gold; older rows were
+        # fetched only as history for the 24h rolling average
+        gold_records = [
+            record
+            for record in gold_records
+            if latest_by_city.get(record.city) is None or record.timestamp > latest_by_city[record.city]
+        ]
 
         # convert GoldAirQuality models to dictionaries
         gold_records = [record.model_dump(mode="json") for record in gold_records]

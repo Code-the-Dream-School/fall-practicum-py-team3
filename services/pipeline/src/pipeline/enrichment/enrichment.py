@@ -23,8 +23,9 @@ class LLMConfigError(RuntimeError):
 
 def fallback_template(record):
     category = aqi_category(round(record["aqi_24h_avg"]))
+    date = record.get("date") or str(record["timestamp"])[:10]
     return (
-        f"{record['city']}'s air quality on {record['timestamp']} was {category}, "
+        f"{record['city']}'s air quality on {date} was {category}, "
         f"with a 24-hour average AQI of {record['aqi_24h_avg']}."
     )
 
@@ -139,7 +140,7 @@ def call_llm(record, client=None):
 
     facts = {
         "city": record["city"],
-        "date": str(record["timestamp"])[:10],
+        "date": str(record.get("date") or record["timestamp"])[:10],
         "aqi_24h_avg": record["aqi_24h_avg"],
         "category": aqi_category(round(record["aqi_24h_avg"])),
     }
@@ -232,7 +233,7 @@ def get_unenriched_records(client, limit=None):
             .select("*")
             .is_("enriched_at", "null")
             .order("city")
-            .order("timestamp")
+            .order("date")
             .range(offset, offset + PAGE_SIZE - 1)
             .execute()
             .data
@@ -297,7 +298,7 @@ def run_enrichment(client, batch_size=25, limit=None):
             rows_transformed += len(batch_results)
 
             # save enriched results to supabase
-            client.table("daily_insight").upsert(batch_results, on_conflict="city,timestamp").execute()
+            client.table("daily_insight").upsert(batch_results, on_conflict="city,date").execute()
             rows_loaded += len(batch_results)
 
             logger.info("Enriched %s of %s", len(results), len(rows))

@@ -10,7 +10,7 @@ logger = get_logger(__name__)
 
 def load_insight():
     supabase = get_supabase_client()
-    run_id = start_run()
+    run_id = start_run(run_mode="insight")
     rows_extracted = 0
     rows_transformed = 0
     rows_loaded = 0
@@ -86,7 +86,7 @@ def load_insight():
         for start in range(0, len(daily_records), batch_size):
             batch = daily_records[start : start + batch_size]
 
-            supabase.table("daily_insight").upsert(batch, on_conflict="city,timestamp").execute()
+            supabase.table("daily_insight").upsert(batch, on_conflict="city,date").execute()
 
             rows_loaded += len(batch)
 
