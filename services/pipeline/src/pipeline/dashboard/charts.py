@@ -8,7 +8,22 @@ from pipeline.dashboard.raw_n_gold import raw_gold as comparison
 daily_df, city, date_df, insight_cat, category, _ = insight()
 comp, gold_category = comparison()
 
+def show_aqi():  
+    chosen_city = st.selectbox(
+        "City", sorted(city.unique()), index=None, placeholder="Choose a city:", label_visibility="collapsed"
+    )
+    if chosen_city:
+        selected_city = city == chosen_city
+        
+        chart_df = pd.DataFrame({
+            "Date": pd.to_datetime(date_df[selected_city], format="%B %d, %Y"),
+            "24-hour average AQI": daily_df[selected_city],
+        }).sort_values("Date")
 
+        fig = px.line(chart_df, x="Date", y="24-hour average AQI",
+                    title=f"{chosen_city} AQI over time")
+        st.plotly_chart(fig)
+    
 def raw_gold_comparison():
     st.subheader("Raw vs Gold")
     st.markdown("Average pollutant levels by source")

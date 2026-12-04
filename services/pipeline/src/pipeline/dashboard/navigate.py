@@ -1,5 +1,6 @@
 import streamlit as st
 from pipeline.dashboard.air_quality import air_quality_tab as air
+from pipeline.dashboard.charts import show_aqi as aqi
 from pipeline.dashboard.charts import gold_insight_comparison as gc
 from pipeline.dashboard.charts import raw_gold_comparison as comp
 from pipeline.dashboard.daily import daily_summary as daily
@@ -11,6 +12,7 @@ def show_air_quality():
     air()
 
 def show_chart():
+    aqi()
     comp()
     gc()
 
