@@ -1,8 +1,9 @@
 import streamlit as st
 
 from pipeline.dashboard.air_quality import air_quality_tab as air
-from pipeline.dashboard.charts import measure_pollutants as mp
+from pipeline.dashboard.charts import gold_insight_comparison as gc
 from pipeline.dashboard.charts import raw_gold_comparison as comp
+from pipeline.dashboard.charts import show_aqi as aqi
 from pipeline.dashboard.daily import daily_summary as daily
 
 
@@ -15,16 +16,16 @@ def show_air_quality():
 
 
 def show_chart():
+    aqi()
     comp()
-    mp()
+    gc()
 
 
 def center_nav():
     container = st.container(border=True)
 
     with container:
-        # Left unused currently
-        _, center, right = st.columns([1, 2, 1])
+        _, center, _ = st.columns([1, 2, 1])
 
         # options menu
         with center:
