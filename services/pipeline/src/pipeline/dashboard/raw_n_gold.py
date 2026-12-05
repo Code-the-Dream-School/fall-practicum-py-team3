@@ -5,6 +5,7 @@ supabase = get_supabase_client()
 response1 = supabase.table("raw_air_quality").select("*").execute()
 response2 = supabase.table("gold_air_quality").select("*").execute()
 
+
 def raw_gold():
     raw_df = pd.DataFrame(response1.data)
     gold_df = pd.DataFrame(response2.data)
@@ -16,6 +17,7 @@ def raw_gold():
     gold_category = gold_df["category"]
 
     return comp, gold_category
+
 
 if __name__ == "__main__":
     raw_gold()
