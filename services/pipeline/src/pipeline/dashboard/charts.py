@@ -8,6 +8,7 @@ from pipeline.dashboard.raw_n_gold import raw_gold as comparison
 daily_df, city, date_df, insight_cat, category, _ = insight()
 comp, gold_category = comparison()
 
+
 def show_aqi():
     chosen_city = st.selectbox(
         "City", sorted(city.unique()), index=None, placeholder="Choose a city:", label_visibility="collapsed"

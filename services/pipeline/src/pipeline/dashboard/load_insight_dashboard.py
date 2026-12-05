@@ -1,5 +1,7 @@
 import pandas as pd
+
 from pipeline.db import get_supabase_client
+
 
 def insight_to_dashboard():
     supabase = get_supabase_client()
