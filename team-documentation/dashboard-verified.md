@@ -13,3 +13,7 @@ The older runs do not accurately sort the dates correctly and the years were not
 
 Now that I fixed the sorting by dates (oldest-newest) and added the year, the records correctly show the records including the 
 ones from December 2026.
+
+# Screenshot showing latest data
+
+[text](dashboard.jpg)
