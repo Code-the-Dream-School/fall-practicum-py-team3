@@ -1,9 +1,16 @@
 import streamlit as st
-
+from lucide import lucide_icon
 from pipeline.dashboard.load_insight_dashboard import insight_to_dashboard as insight
 
 daily_df, city, date_df, category, days, insight_text = insight()
 
+aqi_icons = {
+    "Good": lucide_icon("leaf", stroke="#22c55e"),# Green
+    "Fair": lucide_icon("wind", stroke="#eab308"),# Yellow
+    "Moderate": lucide_icon("circle-alert", stroke="#f97316"),# Orange
+    "Poor": lucide_icon("triangle-alert", stroke="#ef4444"), # Red
+    "Very Poor": lucide_icon("shield-alert", stroke="#a855f7")# Purple
+}
 
 def align_content(day, date, aqi, category):
     day_col, date_col, aqi_col, cat_col = st.columns([1, 2, 0.5, 2])
@@ -18,8 +25,12 @@ def align_content(day, date, aqi, category):
         st.markdown(str(aqi))
 
     with cat_col:
-        st.markdown(str(category))
-
+        icons = aqi_icons.get(category)
+        
+        with st.container(horizontal=True):
+            if icons is not None:
+                st.image(icons,width=16)
+            st.markdown(str(category))
 
 def daily_summary():
     chosen_city = st.selectbox(
