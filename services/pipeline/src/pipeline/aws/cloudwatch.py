@@ -2,7 +2,6 @@ import boto3
 
 FUNCTION_NAME = "city-air-tracker-etl"
 
-
 def cloud_alarm(function_name, region):
     cloudwatch = boto3.client("cloudwatch", region_name=region)
     cloudwatch.put_metric_alarm(
