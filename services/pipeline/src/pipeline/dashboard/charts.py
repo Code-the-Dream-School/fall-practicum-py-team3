@@ -5,8 +5,26 @@ import streamlit as st
 from pipeline.dashboard.load_insight_dashboard import insight_to_dashboard as insight
 from pipeline.dashboard.raw_n_gold import raw_gold as comparison
 
-daily_df, city, date_df, insight_cat, category = insight()
+daily_df, city, date_df, insight_cat, category, _ = insight()
 comp, gold_category = comparison()
+
+
+def show_aqi():
+    chosen_city = st.selectbox(
+        "City", sorted(city.unique()), index=None, placeholder="Choose a city:", label_visibility="collapsed"
+    )
+    if chosen_city:
+        selected_city = city == chosen_city
+
+        chart_df = pd.DataFrame(
+            {
+                "Date": pd.to_datetime(date_df[selected_city], format="%B %d, %Y"),
+                "24-hour average AQI": daily_df[selected_city],
+            }
+        ).sort_values("Date")
+
+        fig = px.line(chart_df, x="Date", y="24-hour average AQI", title=f"{chosen_city} AQI over time")
+        st.plotly_chart(fig)
 
 
 def raw_gold_comparison():
@@ -16,7 +34,7 @@ def raw_gold_comparison():
     st.plotly_chart(bar_chart_raw)
 
 
-def measure_pollutants():
+def gold_insight_comparison():
     st.subheader("Gold and Insight: Combined Categories")
 
     categories = pd.concat([gold_category, insight_cat], ignore_index=True)

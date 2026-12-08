@@ -1,6 +1,17 @@
 import streamlit as st
+from lucide import lucide_icon
 
 from pipeline.dashboard.load_insight_dashboard import insight_to_dashboard as insight
+
+daily_df, city, date_df, category, days, insight_text = insight()
+
+aqi_icons = {
+    "Good": lucide_icon("leaf", stroke="#22c55e"),  # Green
+    "Fair": lucide_icon("wind", stroke="#eab308"),  # Yellow
+    "Moderate": lucide_icon("circle-alert", stroke="#f97316"),  # Orange
+    "Poor": lucide_icon("triangle-alert", stroke="#ef4444"),  # Red
+    "Very Poor": lucide_icon("shield-alert", stroke="#a855f7"),  # Purple
+}
 
 
 def align_content(day, date, aqi, category):
@@ -16,11 +27,15 @@ def align_content(day, date, aqi, category):
         st.markdown(str(aqi))
 
     with cat_col:
-        st.markdown(str(category))
+        icons = aqi_icons.get(category)
+
+        with st.container(horizontal=True):
+            if icons is not None:
+                st.image(icons, width=16)
+            st.markdown(str(category))
 
 
 def daily_summary():
-    daily_df, city, date_df, category, days = insight()
     chosen_city = st.selectbox(
         "City", sorted(city.unique()), index=None, placeholder="Choose a city:", label_visibility="collapsed"
     )
@@ -35,6 +50,7 @@ def daily_summary():
         new_date = date_df[selected_city]
         new_cat = category[selected_city]
         new_days = days[selected_city]
+        new_insight = insight_text[selected_city]
 
         # Pagination - 10 records per page
         records_per_page = 10
@@ -51,11 +67,14 @@ def daily_summary():
 
         # Display only the records for the selected page
         with records_container:
-            for day, date, daily, cat in zip(
+            for day, date, daily, cat, insight in zip(
                 new_days.iloc[start_idx:end_idx],
                 new_date.iloc[start_idx:end_idx],
                 new_daily.iloc[start_idx:end_idx],
                 new_cat.iloc[start_idx:end_idx],
+                new_insight.iloc[start_idx:end_idx],
             ):
                 with st.container(border=True):
                     align_content(day, date, daily, cat)
+                    with st.expander("Show daily insight"):
+                        st.write(insight)
