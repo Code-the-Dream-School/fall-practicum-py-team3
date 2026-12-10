@@ -4,11 +4,12 @@ How the ETL Lambda runs on its own with Eventbridge, and how to check what happe
 
 ## Schedule
 
-| Setting  | Value                                                       |
-| -------- | ----------------------------------------------------------- |
-| Rule     | `city-air-tracker-etl-daily` (EventBridge)                  |
-| Target   | Lambda `city-air-tracker-etl`                               |
-| Schedule | `cron(1 6 * * ? *)` = daily at 06:01 UTC (12:01 AM Central) |
+| Setting         | Value                                                                                                                               |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Rule            | `city-air-tracker-etl-daily` (EventBridge)                                                                                          |
+| Target          | Lambda `city-air-tracker-etl`                                                                                                       |
+| Schedule        | `cron(1 6 * * ? *)` = daily at 06:01 UTC (12:01 AM Central)                                                                         |
+| Enrichment rule | `city-air-tracker-enrichment-daily` → enrichment Lambda, `cron(30 6 * * ? *)` = 06:30 UTC (12:30 AM Central), input `{"limit": 50}` |
 
 **Why daily:** our insights are daily, so once a day is enough. Each run pulls only the new hours since the last run (incremental). It also keeps us in the free tier: one run uses about 3 GB for up to 6 minutes, and once a day is roughly 32,000 GB-seconds a month, well under Lambda's 400,000 free. Hourly runs would go over.
 

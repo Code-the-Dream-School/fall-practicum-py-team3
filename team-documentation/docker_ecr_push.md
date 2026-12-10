@@ -29,6 +29,7 @@ docker run -p 9000:8080 city-air-tracker:test
 2. In a second terminal, send it a test event:
 
 Windows (Powershell):
+
 ```
 curl.exe -X POST "http://localhost:9000/2015-03-31/functions/function/invocations" -d "{}"
 ```
@@ -46,3 +47,44 @@ You should get back something like:
 ```
 
 3. Stop the container with Ctrl+C in the first terminal. If you get a "port already in use" error next time, an old container is still running. Stop it in Docker Desktop.
+
+## Push to ECR
+
+Run from the repo root. Replace `<tag>` with a new tag every time
+(for example `gerardo-v5`). ECR tags can't be reused.
+
+1. Check which tags are taken:
+
+```
+aws ecr describe-images --repository-name fall-practicum-py-team3 --region us-east-2 --query "imageDetails[].imageTags"
+```
+
+2. Log in (expires after 12 hours):
+
+```
+aws ecr get-login-password --region us-east-2 | docker login --username AWS --password-stdin 375124020099.dkr.ecr.us-east-2.amazonaws.com
+```
+
+3. Build:
+
+```
+docker build --platform linux/amd64 --provenance=false -t fall-practicum-py-team3:<tag> .
+```
+
+4. Tag:
+
+```
+docker tag fall-practicum-py-team3:<tag> 375124020099.dkr.ecr.us-east-2.amazonaws.com/fall-practicum-py-team3:<tag>
+```
+
+5. Push:
+
+```
+docker push 375124020099.dkr.ecr.us-east-2.amazonaws.com/fall-practicum-py-team3:<tag>
+```
+
+## Deploy to Lambda
+
+In each Lambda (ETL and enrichment): Code, Image, Deploy new image,
+pick the new tag. Check that enrichment keeps its CMD override:
+`pipeline.aws.enrichment_handler.enrichment_handler`

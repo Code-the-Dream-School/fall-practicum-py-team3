@@ -13,9 +13,10 @@ Manually, by invoking the Lambda with a test event:
 {"limit": 5}
 limit is how many records to enrich in this call (a whole number, 1 or more).
 If it is missing, the default is 25. The cap is 300 (set in enrichment_handler.py).
-A schedule (EventBridge, DREAM-63) is planned. It must be created disabled and only
-enabled after the cost is agreed, because every record is a paid LLM call.
-How it decides which records to enrich
+
+Eventbridge schedule has been added and targeted to **city-air-tracker-enrichment lambda**.
+It is set at cron(30 6 \*_ ? _) - 12:30 am central time.
+
 It reads rows in daily_insight where enriched_at is empty, ordered by city and
 timestamp, and takes the first limit of them. Rows that already have an insight are
 never read.
@@ -42,10 +43,10 @@ Settings
 With USE_SSM=true, the handler loads these SSM parameters into environment variables
 (see ENRICHMENT_PARAMS in pipeline/aws/ssm.py):
 
-SSM parameter	Environment variable
-/city-air-tracker/dev/supabase-url	SUPABASE_URL
-/city-air-tracker/dev/supabase-key	SUPABASE_KEY
-/city-air-tracker/dev/openai-api-key	OPENAI_API_KEY
+SSM parameter Environment variable
+/city-air-tracker/dev/supabase-url SUPABASE_URL
+/city-air-tracker/dev/supabase-key SUPABASE_KEY
+/city-air-tracker/dev/openai-api-key OPENAI_API_KEY
 The OpenAI parameter must exist in SSM, and the Lambda's role must be allowed to read
 it, before the Lambda can run. Never put values in the code, the image, or this document.
 
