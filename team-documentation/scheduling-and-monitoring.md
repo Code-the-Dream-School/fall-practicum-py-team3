@@ -1,6 +1,6 @@
 # Scheduling and Monitoring
 
-How the ETL Lambda runs on its own with Eventbridge, and how to check what happened.
+How the ETL Lambda runs on its own with EventBridge, and how to check what happened.
 
 ## Schedule
 

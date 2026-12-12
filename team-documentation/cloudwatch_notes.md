@@ -13,7 +13,7 @@ five-minute period.
 ## Who is notified
 
 No one receives an automatic notification because no alarm action is configured. Team members can check
-the alarm’s state and history under CloudWatch → Alarms → lambda_handler-errors.
+the alarm’s state and history under CloudWatch → Alarms → city-air-tracker-etl-errors.
 
 # How to check a scheduled run
 
